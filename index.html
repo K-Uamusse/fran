@@ -107,7 +107,7 @@ import {getFirestore,collection,addDoc,deleteDoc,doc,onSnapshot,query,orderBy,se
 const firebaseConfig={apiKey:"AIzaSyDspmHiTb1MvVJsieEFTyVtUzVSlTUJy-M",authDomain:"fran-43a4f.firebaseapp.com",projectId:"fran-43a4f",appId:"1:252607850672:web:a8baa521ca34086f69b375"};
 
 /* A foto2.jpg foi retirada. Os ids das outras mantêm-se, para os comentários continuarem na foto certa. */
-const BASE=[[1,"foto1"],[3,"foto3"],[4,"foto4"],[5,"foto5"],[6,"foto6"]].map(([n,f])=>({src:"fotos/"+f+".jpg",id:"base"+n}));
+const BASE=[[1,"foto1"],[3,"foto3"],[4,"foto4"],[5,"foto5"],[6,"foto6"]].map(([n,f])=>({src:"fotos/"+f+".jpg",id:"base"+n,base:true}));
 const $=id=>document.getElementById(id);
 const g=$('g'),lb=$('lb'),big=$('big'),note=$('note'),addBtn=$('add');
 let remote=[],cur=0,db=null,comm={},armed=null,armedC=null;
@@ -127,7 +127,7 @@ function render(){
     const im=new Image();im.src=p.src;im.alt='Francisca, foto '+(i+1);im.loading='lazy';b.append(im);b.onclick=()=>show(i);d.append(b);
     const n=(comm[keyOf(i)]||[]).length;
     if(n){const c=document.createElement('span');c.className='nc';c.textContent='💬 '+n;d.append(c)}
-    if(p.id){const x=document.createElement('button');x.className='del';x.type='button';x.textContent='×';x.setAttribute('aria-label','Apagar a minha foto');
+    if(p.id&&!p.base){const x=document.createElement('button');x.className='del';x.type='button';x.textContent='×';x.setAttribute('aria-label','Apagar a minha foto');
       x.onclick=async()=>{if(armed===p.id){armed=null;try{await deleteDoc(doc(db,'fotos',p.id));own.f=own.f.filter(k=>k!==p.id);saveOwn();say('Foto apagada.')}catch(e){say('Não foi possível apagar. Verifique as regras do Firestore.')}}else{armed=p.id;x.textContent='Apagar?';x.style.width='auto';x.style.padding='0 .7rem';x.style.borderRadius='99px';x.style.fontSize='.8rem'}};d.append(x)}
     g.append(d)});
 }
