@@ -126,7 +126,7 @@ function render(){
     const im=new Image();im.src=p.src;im.alt='Francisca, foto '+(i+1);im.loading='lazy';b.append(im);b.onclick=()=>show(i);d.append(b);
     const n=(comm[keyOf(i)]||[]).length;
     if(n){const c=document.createElement('span');c.className='nc';c.textContent='💬 '+n;d.append(c)}
-    if(p.id&&own.f.includes(p.id)){const x=document.createElement('button');x.className='del';x.type='button';x.textContent='×';x.setAttribute('aria-label','Apagar a minha foto');
+    if(p.id){const x=document.createElement('button');x.className='del';x.type='button';x.textContent='×';x.setAttribute('aria-label','Apagar a minha foto');
       x.onclick=async()=>{if(armed===p.id){armed=null;try{await deleteDoc(doc(db,'fotos',p.id));own.f=own.f.filter(k=>k!==p.id);saveOwn();say('Foto apagada.')}catch(e){say('Não foi possível apagar. Verifique as regras do Firestore.')}}else{armed=p.id;x.textContent='Apagar?';x.style.width='auto';x.style.padding='0 .7rem';x.style.borderRadius='99px';x.style.fontSize='.8rem'}};d.append(x)}
     g.append(d)});
 }
@@ -136,7 +136,7 @@ function renderComments(){
   const list=comm[keyOf(cur)]||[];
   if(!list.length){const p=document.createElement('p');p.className='vazio';p.textContent='Ainda sem comentários.';box.append(p);return}
   list.forEach(c=>{const p=document.createElement('p'),b=document.createElement('b');b.textContent=c.nome+': ';p.append(b,document.createTextNode(c.texto));
-    if(c.id&&own.c.includes(c.id)){const x=document.createElement('button');x.type='button';x.className='cdel';x.textContent='apagar';
+    if(c.id){const x=document.createElement('button');x.type='button';x.className='cdel';x.textContent='apagar';
       x.onclick=async()=>{if(armedC===c.id){armedC=null;try{await deleteDoc(doc(db,'comentarios',c.id));own.c=own.c.filter(k=>k!==c.id);saveOwn()}catch(e){say('Não foi possível apagar o comentário.')}}else{armedC=c.id;x.textContent='confirmar?'}};p.append(x)}
     box.append(p)});
   box.scrollTop=box.scrollHeight}
